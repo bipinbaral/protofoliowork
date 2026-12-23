@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { Container } from "./ui/Container";
 import { ArrowUpRight, FileText, Sparkles, X, Copy, CheckCircle2, MessageCircle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Reveal } from "./ui/Reveal";
 
 export const CTA: React.FC = () => {
   const [showModal, setShowModal] = useState(false);
@@ -81,11 +82,9 @@ Best Regards,
           <div className="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center">
             
             {/* "Open to opportunities" pulsing badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
+            <Reveal
+              distance={15}
+              duration={0.5}
               className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.06] backdrop-blur-md border border-white/15 mb-8 shadow-inner select-none"
             >
               <span className="relative flex h-2.5 w-2.5">
@@ -95,14 +94,13 @@ Best Regards,
               <span className="text-xs font-mono font-medium tracking-wide uppercase text-emerald-300">
                 Open for Work
               </span>
-            </motion.div>
+            </Reveal>
 
             {/* Two CTA Buttons */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+            <Reveal
+              distance={20}
+              duration={0.6}
+              delay={0.2}
               className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto"
             >
               {/* Start a Project (whatsapp green) */}
@@ -127,7 +125,7 @@ Best Regards,
                 <span>View Resume</span>
                 <ArrowUpRight className="w-4 h-4 text-white/60 transition-transform duration-300 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
-            </motion.div>
+            </Reveal>
 
           </div>
         </div>

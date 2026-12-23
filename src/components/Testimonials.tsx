@@ -6,6 +6,7 @@ import { SectionHeading } from "./ui/SectionHeading";
 import { testimonials } from "@/data/testimonials";
 import { Star } from "lucide-react";
 import Marquee from "./ui/Marquee";
+import Image from "next/image";
 
 export const Testimonials: React.FC = () => {
   return (
@@ -48,9 +49,12 @@ export const Testimonials: React.FC = () => {
 
                 {/* Client Info with Profile */}
                 <div className="border-t border-white/5 pt-6 flex items-center gap-4">
-                  <img
+                  <Image
                     src={t.profile}
                     alt={t.name}
+                    width={48}
+                    height={48}
+                    sizes="48px"
                     className="w-12 h-12 rounded-full object-cover border border-white/10"
                   />
                   <div className="flex flex-col">

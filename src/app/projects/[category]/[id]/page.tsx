@@ -1,6 +1,7 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 import { categoryCollections, projects } from "@/data/projects";
 import DockNavbar from "@/components/DockNavbar";
@@ -131,7 +132,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {/* Hero Banner Section */}
             <div className="flex items-center gap-6 pb-8 border-b border-white/10">
               <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-3xl overflow-hidden border border-white/10 bg-white/5 p-4 flex-shrink-0">
-                <img src={project.image} alt="Logo" className="w-full h-full object-contain" />
+                <Image src={project.image} alt="Logo" width={128} height={128} sizes="128px" preload className="w-full h-full object-contain" />
               </div>
               <div className="flex flex-col">
                 <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-2">
@@ -195,7 +196,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                       </div>
                       <div className="flex flex-col sm:flex-row gap-6 items-center">
                         <div className="w-full sm:w-1/3 aspect-square rounded-2xl border border-white/10 bg-white/5 p-8 flex items-center justify-center">
-                           <img src={project.image} alt="Logo Mark" className="max-w-full max-h-full" />
+                           <Image src={project.image} alt="Logo Mark" width={0} height={0} sizes="(max-width: 640px) 100vw, 400px" style={{ width: "auto", height: "auto" }} className="max-w-full max-h-full" />
                         </div>
                         <p className="text-white/70 leading-relaxed text-sm sm:text-base sm:w-2/3">
                           {caseStudy.logoStory}
@@ -337,7 +338,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                         {caseStudy.logoVariations.map((v, i) => (
                           <div key={i} className={`aspect-[4/3] rounded-2xl border border-white/10 p-6 flex items-center justify-center hover:scale-[1.02] transition-transform ${i === 2 ? 'bg-[#FF6B35]' : (i === 1 ? 'bg-[#F5F5F5]' : 'bg-[#1F2232]')}`}>
-                            <img src={v.image} className="w-1/2 opacity-90 mix-blend-luminosity" alt="Logo variation" />
+                            <Image src={v.image} width={0} height={0} sizes="200px" style={{ width: "50%", height: "auto" }} className="w-1/2 opacity-90 mix-blend-luminosity" alt="Logo variation" />
                           </div>
                         ))}
                       </div>
@@ -378,7 +379,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {project.galleryImages.map((img, i) => (
                       <div key={i} className="rounded-2xl overflow-hidden border border-white/10 bg-white/5">
-                        <img src={img} alt={`${project.title} gallery image ${i + 1}`} className="w-full h-auto object-cover hover:scale-105 transition-transform duration-500" />
+                        <Image src={img} alt={`${project.title} gallery image ${i + 1}`} width={0} height={0} sizes="(max-width: 768px) 100vw, 640px" preload={i === 0} style={{ width: "100%", height: "auto" }} className="w-full h-auto object-cover hover:scale-105 transition-transform duration-500" />
                       </div>
                     ))}
                   </div>

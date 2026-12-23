@@ -68,6 +68,7 @@ export const metadata: Metadata = {
 import CustomCursor from "@/components/CustomCursor";
 import BackToTop from "@/components/BackToTop";
 import { Analytics } from "@vercel/analytics/next";
+import MotionProvider from "@/components/MotionProvider";
 
 export default function RootLayout({
   children,
@@ -112,10 +113,11 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground scroll-smooth">
-        <CustomCursor />
-        {children}
-        <Analytics />
-        <BackToTop className="xl:hidden" />
+        <MotionProvider>
+          <CustomCursor />
+          {children}
+          <BackToTop className="xl:hidden" />
+        </MotionProvider>
         <Analytics />
       </body>
     </html>

@@ -1,22 +1,6 @@
-"use client";
-
-import { motion, AnimatePresence } from "framer-motion";
-import { usePathname } from "next/navigation";
-
+// Page entrance runs as a CSS animation (see `.page-enter` in globals.css)
+// so the page is painted straight away instead of waiting for JavaScript.
+// The template remounts on every navigation, which replays the entrance.
 export default function Template({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
-
-  return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={pathname}
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -12 }}
-        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
-  );
+  return <div className="page-enter">{children}</div>;
 }

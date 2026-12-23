@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { DetailedProject } from "@/data/projects";
+import Image from "next/image";
 import { X, ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 
 interface ProjectDetailViewProps {
@@ -103,10 +104,14 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
             <div className="flex flex-col gap-[1px] bg-white/10 w-full">
               {allImages.map((img, idx) => (
                 <div key={idx} className="w-full bg-[#0a0a0a]">
-                  <img 
-                    src={img} 
+                  <Image
+                    src={img}
                     alt={`${activeProject.title} image ${idx + 1}`}
-                    loading="lazy"
+                    width={0}
+                    height={0}
+                    sizes="(max-width: 1280px) 100vw, 1280px"
+                    loading={idx === 0 ? "eager" : "lazy"}
+                    style={{ width: "100%", height: "auto" }}
                     className="w-full h-auto object-cover"
                   />
                 </div>
@@ -126,11 +131,12 @@ export const ProjectDetailView: React.FC<ProjectDetailViewProps> = ({
                       className="group cursor-pointer flex-shrink-0 w-72 sm:w-80 flex flex-col gap-3"
                     >
                       <div className="w-full aspect-[16/9] rounded-xl overflow-hidden bg-white/5 border border-white/10 relative">
-                        <img 
-                          src={proj.image} 
-                          alt={proj.title} 
-                          loading="lazy"
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+                        <Image
+                          src={proj.image}
+                          alt={proj.title}
+                          fill
+                          sizes="320px"
+                          className="object-cover group-hover:scale-105 transition-transform duration-700"
                         />
                         <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-300 flex items-center justify-center">
                           <div className="opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 w-12 h-12 rounded-full bg-white text-black flex items-center justify-center">

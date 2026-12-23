@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/ui/Reveal";
 import { ArrowUpRight, Clock, Calendar } from "lucide-react";
 import { BlogPostMeta } from "@/lib/blog-types";
 import { formatDate } from "@/lib/blog-utils";
@@ -15,14 +15,11 @@ interface BlogCardProps {
 
 export default function BlogCard({ post, index = 0 }: BlogCardProps) {
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{
-        duration: 0.4,
-        delay: index * 0.08,
-        ease: [0.16, 1, 0.3, 1],
-      }}
+    <Reveal
+      as="article"
+      distance={20}
+      duration={0.4}
+      delay={index * 0.08}
       className="group flex flex-col h-full rounded-2xl bg-white/[0.03] border border-white/10 overflow-hidden hover:bg-white/[0.06] hover:border-white/15 transition-all duration-300"
     >
       <Link
@@ -37,7 +34,8 @@ export default function BlogCard({ post, index = 0 }: BlogCardProps) {
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
-          loading="lazy"
+          loading={index === 0 ? "eager" : "lazy"}
+          preload={index === 0}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
       </Link>
@@ -77,6 +75,6 @@ export default function BlogCard({ post, index = 0 }: BlogCardProps) {
           <ArrowUpRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
         </Link>
       </div>
-    </motion.article>
+    </Reveal>
   );
 }

@@ -4,6 +4,7 @@ import React, { useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, ArrowUpRight } from "lucide-react";
 import { Project } from "@/data/projects";
+import Image from "next/image";
 
 interface LightboxProps {
   isOpen: boolean;
@@ -108,9 +109,13 @@ export const Lightbox: React.FC<LightboxProps> = ({
               transition={{ duration: 0.4, ease: "easeOut" }}
               className="relative w-full h-full flex flex-col items-center"
             >
-              <img
+              <Image
                 src={currentProject.image}
                 alt={currentProject.title}
+                width={0}
+                height={0}
+                sizes="(max-width: 1152px) 100vw, 1152px"
+                style={{ width: "auto", height: "auto" }}
                 className="max-w-full max-h-[75vh] object-contain rounded-lg shadow-2xl"
               />
               

@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { DetailedProject } from "@/data/projects";
+import Image from "next/image";
 
 interface ProjectViewerModalProps {
   project: DetailedProject | null;
@@ -103,9 +104,13 @@ export const ProjectViewerModal: React.FC<ProjectViewerModalProps> = ({ project,
                 className="w-full relative overflow-hidden cursor-zoom-in shadow-2xl"
                 onClick={() => setLightboxIndex(idx)}
               >
-                <img
+                <Image
                   src={img}
                   alt={`${project.title} presentation ${idx + 1}`}
+                  width={0}
+                  height={0}
+                  sizes="(max-width: 1280px) 100vw, 1280px"
+                  style={{ width: "100%", height: "auto" }}
                   className="w-full h-auto object-contain block"
                   loading={idx < 2 ? "eager" : "lazy"}
                 />
@@ -147,17 +152,24 @@ export const ProjectViewerModal: React.FC<ProjectViewerModalProps> = ({ project,
                 <ChevronLeft className="w-8 h-8" />
               </button>
 
-              <motion.img
+              <motion.div
                 key={lightboxIndex}
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.3 }}
-                src={images[lightboxIndex]}
-                alt={`Lightbox view ${lightboxIndex + 1}`}
-                className="max-w-[90vw] max-h-[90vh] object-contain cursor-zoom-out drop-shadow-2xl"
                 onClick={(e) => e.stopPropagation()}
-              />
+              >
+                <Image
+                  src={images[lightboxIndex]}
+                  alt={`Lightbox view ${lightboxIndex + 1}`}
+                  width={0}
+                  height={0}
+                  sizes="90vw"
+                  style={{ width: "auto", height: "auto" }}
+                  className="max-w-[90vw] max-h-[90vh] object-contain cursor-zoom-out drop-shadow-2xl"
+                />
+              </motion.div>
 
               <button
                 onClick={handleNext}

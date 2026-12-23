@@ -190,7 +190,7 @@ export const servicesData: ServiceDetail[] = [
       {
         title: "Splito Product Design Case Study",
         category: "Product Design",
-        image: "/images/uiux/fifth/Case Study Design.svg",
+        image: "/images/uiux/fifth/case-study-design-cover.webp",
         description: "End-to-end product design case study showcasing research, wireframing, architecture, and high-fidelity prototype."
       }
     ],

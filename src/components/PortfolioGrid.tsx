@@ -63,7 +63,7 @@ export const PortfolioGrid: React.FC = () => {
 
         {/* Grid Container */}
         <motion.div layout className={activeCategory === "Video Editing" ? "grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6" : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"}>
-          <AnimatePresence mode="popLayout">
+          <AnimatePresence mode="popLayout" initial={false}>
             {displayProjects.map((project, idx) => (
               <motion.div
                 key={project.id}

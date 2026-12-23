@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Container } from "./ui/Container";
 import { 
   Send, 
@@ -9,6 +10,13 @@ import {
   ArrowUp,
   Sparkles
 } from "lucide-react";
+
+// Route links use next/link (client-side navigation with prefetch);
+// in-page anchors stay plain <a>.
+const FooterLink: React.FC<React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }> = ({
+  href,
+  ...props
+}) => (href.startsWith("/") ? <Link href={href} {...props} /> : <a href={href} {...props} />);
 
 export const Footer: React.FC = () => {
   const [email, setEmail] = useState("");
@@ -157,13 +165,13 @@ export const Footer: React.FC = () => {
               <ul className="space-y-3">
                 {exploreLinks.map((link) => (
                   <li key={link.label}>
-                    <a
+                    <FooterLink
                       href={link.href}
                       className="group relative inline-block text-sm text-white/60 hover:text-white transition-colors duration-200"
                     >
                       <span>{link.label}</span>
                       <span className="absolute -bottom-1 left-0 h-[2px] w-0 bg-gradient-to-r from-amber-400 to-yellow-300 transition-all duration-300 ease-out group-hover:w-full" />
-                    </a>
+                    </FooterLink>
                   </li>
                 ))}
               </ul>
@@ -236,9 +244,9 @@ export const Footer: React.FC = () => {
             <div className="hidden sm:flex items-center gap-4">
               <span className="text-white/20"></span>
               {legalLinks.slice(0, 2).map((link) => (
-                <a key={link.label} href={link.href} className="hover:text-white transition-colors">
+                <FooterLink key={link.label} href={link.href} className="hover:text-white transition-colors">
                   {link.label}
-                </a>
+                </FooterLink>
               ))}
             </div>
           </div>

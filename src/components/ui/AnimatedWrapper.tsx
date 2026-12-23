@@ -1,107 +1,40 @@
 ﻿"use client";
 
 import React from "react";
-import { motion, HTMLMotionProps, Variants } from "framer-motion";
+import { Reveal, RevealType } from "./Reveal";
 
-type AnimationType = "fadeIn" | "slideUp" | "slideDown" | "slideLeft" | "slideRight" | "scaleReveal" | "stagger";
+type AnimationType = RevealType | "stagger";
 
-interface AnimatedWrapperProps extends Omit<HTMLMotionProps<"div">, "ref"> {
+interface AnimatedWrapperProps {
   children: React.ReactNode;
   type?: AnimationType;
   delay?: number;
   duration?: number;
   className?: string;
-  once?: boolean;
 }
 
+/**
+ * Entrance animation wrapper. Uses the CSS-based Reveal so content is
+ * visible from the first paint (see Reveal for details).
+ *
+ * "stagger" is a plain container: each child wrapper sets its own delay.
+ */
 export const AnimatedWrapper: React.FC<AnimatedWrapperProps> = ({
   children,
   type = "slideUp",
   delay = 0,
   duration = 0.6,
   className = "",
-  once = true,
-  ...props
 }) => {
-  const getVariants = (): Variants => {
-    switch (type) {
-      case "fadeIn":
-        return {
-          hidden: { opacity: 0 },
-          visible: { opacity: 1 },
-        };
-      case "slideUp":
-        return {
-          hidden: { opacity: 0, y: 30 },
-          visible: { opacity: 1, y: 0 },
-        };
-      case "slideDown":
-        return {
-          hidden: { opacity: 0, y: -30 },
-          visible: { opacity: 1, y: 0 },
-        };
-      case "slideLeft":
-        return {
-          hidden: { opacity: 0, x: 30 },
-          visible: { opacity: 1, x: 0 },
-        };
-      case "slideRight":
-        return {
-          hidden: { opacity: 0, x: -30 },
-          visible: { opacity: 1, x: 0 },
-        };
-      case "scaleReveal":
-        return {
-          hidden: { opacity: 0, scale: 0.95 },
-          visible: { opacity: 1, scale: 1 },
-        };
-      case "stagger":
-        return {
-          hidden: {},
-          visible: {
-            transition: {
-              staggerChildren: delay || 0.1,
-            },
-          },
-        };
-      default:
-        return {};
-    }
-  };
-
-  const variants = getVariants();
-
   if (type === "stagger") {
-    return (
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once }}
-        variants={variants}
-        className={className}
-        {...props}
-      >
-        {children}
-      </motion.div>
-    );
+    return <div className={className}>{children}</div>;
   }
 
   return (
-    <motion.div
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once }}
-      variants={variants}
-      transition={{
-        duration,
-        delay,
-        ease: [0.16, 1, 0.3, 1], // premium custom easing
-      }}
-      className={className}
-      {...props}
-    >
+    <Reveal type={type} delay={delay} duration={duration} className={className}>
       {children}
-    </motion.div>
+    </Reveal>
   );
 };
+
 export default AnimatedWrapper;

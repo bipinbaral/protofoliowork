@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion, HTMLMotionProps } from "framer-motion";
 
 type ButtonVariant = "primary" | "secondary" | "accent" | "ghost";
@@ -44,6 +45,15 @@ export const Button: React.FC<ButtonProps> = ({
       {children}
     </motion.button>
   );
+
+  // Internal routes navigate client-side instead of reloading the page.
+  if (href?.startsWith("/")) {
+    return (
+      <Link href={href} className="inline-block">
+        {buttonContent}
+      </Link>
+    );
+  }
 
   if (href) {
     return (

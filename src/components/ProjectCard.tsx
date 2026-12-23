@@ -5,15 +5,18 @@ import { Heart } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Project } from "@/data/projects";
 import Image from "next/image";
+import { Reveal } from "./ui/Reveal";
 
 interface ProjectCardProps {
   project: Project;
   index: number;
   onClick?: (e: React.MouseEvent) => void;
   aspectRatio?: string;
+  /** Load this card's image immediately (use for the first visible card). */
+  priority?: boolean;
 }
 
-export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onClick, aspectRatio = "aspect-[16/10]" }) => {
+export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onClick, aspectRatio = "aspect-[16/10]", priority = false }) => {
   const [isLiked, setIsLiked] = useState(false);
   // Deterministic random-looking number based on index to avoid SSR hydration mismatch
   const initialLikes = 124 + (index * 13) + (project.title.length * 3);
@@ -110,6 +113,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onClic
             alt={project.title}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            preload={priority}
+            loading={priority ? "eager" : "lazy"}
             className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
           />
         )}
@@ -162,7 +167,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onClic
               <div className="absolute -top-8 left-1/2 -translate-x-1/2 px-2 py-1 bg-black/90 text-white text-[10px] rounded opacity-0 group-hover/like:opacity-100 transition-opacity pointer-events-none whitespace-nowrap backdrop-blur-md border border-white/10 font-sans shadow-lg">
                 {isLiked ? "Unlike" : "Like"}
               </div>
-              <AnimatePresence mode="wait">
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={isLiked ? "liked" : "unliked"}
                   initial={{ scale: 0.8, opacity: 0 }}
@@ -199,18 +204,18 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onClic
     </>
   );
 
-  const motionProps = {
-    initial: { opacity: 0, y: 30 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true },
-    transition: { duration: 0.6, delay: index * 0.05, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] },
+  const revealProps = {
+    type: "slideUp" as const,
+    distance: 30,
+    duration: 0.6,
+    delay: index * 0.05,
     className: "flex flex-col group cursor-pointer mb-8 break-inside-avoid",
   };
 
   if (onClick) {
     return (
-      <motion.div
-        {...motionProps}
+      <Reveal
+        {...revealProps}
         onClick={handleClick}
         role="button"
         tabIndex={0}
@@ -222,28 +227,29 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onClic
         }}
       >
         {content}
-      </motion.div>
+      </Reveal>
     );
   }
 
   if (project.facebookReelUrl) {
     return (
-      <motion.div {...motionProps}>
+      <Reveal {...revealProps}>
         {content}
-      </motion.div>
+      </Reveal>
     );
   }
 
   return (
-    <motion.a
+    <Reveal
+      as="a"
       href={href}
       target={isExternal ? "_blank" : undefined}
       rel={isExternal ? "noopener noreferrer" : undefined}
       onClick={handleClick}
-      {...motionProps}
+      {...revealProps}
     >
       {content}
-    </motion.a>
+    </Reveal>
   );
 };
 export default ProjectCard;

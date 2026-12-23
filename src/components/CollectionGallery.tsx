@@ -29,6 +29,7 @@ export const CollectionGallery: React.FC<CollectionGalleryProps> = ({ projects, 
               key={project.id}
               project={project}
               index={idx}
+              priority={idx === 0}
               aspectRatio={isVideos ? "aspect-[9/16]" : "aspect-[16/10]"}
               onClick={hasExternalLink ? undefined : (e) => {
                 e.preventDefault();

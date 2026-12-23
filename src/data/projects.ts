@@ -247,12 +247,12 @@ export const collectionUIUXDesign: DetailedProject[] = [
     id: "uiux-splito-case-study",
     title: "Splito Product Design Case Study",
     category: "Complete UI/UX Case Study, Research & Wireframes",
-    image: "/images/uiux/fifth/Case Study Design.svg",
+    image: "/images/uiux/fifth/case-study-design-cover.webp",
     link: "",
     year: "2026",
     tools: ["Figma", "UX Research", "Case Study"],
     galleryImages: [
-      "/images/uiux/fifth/Case Study Design.svg"
+      "/images/uiux/fifth/case-study-design.webp"
     ]
   }
 ];
@@ -568,7 +568,7 @@ export const projects: Project[] = [
         "/images/uiux/second/cover image.png",
         "/images/uiux/third/blogcontent.jpg",
         "/images/uiux/fourth/Cover 01.jpg",
-        "/images/uiux/fifth/Case Study Design.svg"
+        "/images/uiux/fifth/case-study-design.webp"
       ],
     }
   },

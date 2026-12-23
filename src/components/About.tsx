@@ -40,8 +40,6 @@ export const About: React.FC = () => {
                 alt="Bipin Baral - Graphic Designer and UI/UX Designer in Nepal"
                 width={600}
                 height={800}
-                priority
-                quality={100}
                 className="w-full h-auto object-contain drop-shadow-[0_20px_30px_rgba(255,255,255,0.1)] transition-transform duration-700 ease-out group-hover:scale-105"
                 sizes="(max-width: 768px) 90vw, (max-width: 1024px) 400px, 500px"
               />
