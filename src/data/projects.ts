@@ -289,6 +289,14 @@ export const collectionProgramsInAus: DetailedProject[] = [
 
 export const collectionWebDesign: DetailedProject[] = [
   {
+    id: "southern-pulse",
+    title: "Southern Pulse",
+    category: "Restaurant Website",
+    image: "/images/webdevelopment/southern-pulse-cover.webp",
+    link: "https://southernpulse.com.au/",
+    year: "2026"
+  },
+  {
     id: "prerana-gyan-batika",
     title: "Prerana Gyan Batika",
     category: "Fullstack Development",
