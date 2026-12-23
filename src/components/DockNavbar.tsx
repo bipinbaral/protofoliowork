@@ -73,6 +73,7 @@ function DockItem({ item, mouseX, activeSection }: DockItemProps) {
       >
         <Link
           href={item.href}
+          aria-label={item.label}
           scroll={true}
           className={`relative flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 rounded-2xl overflow-hidden transition-colors duration-300 ${isActive ? "bg-white/10 shadow-[0_0_0_1px_rgba(255,255,255,0.2)]" : "bg-white/[0.03] hover:bg-white/[0.08]"
             }`}

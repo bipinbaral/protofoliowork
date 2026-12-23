@@ -68,7 +68,8 @@ export const RecentWorksSlider: React.FC = () => {
             {/* Left Arrow (Floating) */}
             <button
               onClick={() => slide('left')}
-              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 md:-translate-x-4 w-10 h-10 rounded-full border border-white/20 bg-black/50 backdrop-blur-md flex items-center justify-center text-white z-30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-white/10"
+              aria-label="Previous projects"
+              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 md:-translate-x-4 w-10 h-10 rounded-full border border-white/20 bg-black/50 backdrop-blur-md flex items-center justify-center text-white z-30 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-300 hover:bg-white/10"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -76,7 +77,8 @@ export const RecentWorksSlider: React.FC = () => {
             {/* Right Arrow (Floating) */}
             <button
               onClick={() => slide('right')}
-              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 md:translate-x-4 w-10 h-10 rounded-full border border-white/20 bg-black/50 backdrop-blur-md flex items-center justify-center text-white z-30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-white/10"
+              aria-label="Next projects"
+              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 md:translate-x-4 w-10 h-10 rounded-full border border-white/20 bg-black/50 backdrop-blur-md flex items-center justify-center text-white z-30 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-300 hover:bg-white/10"
             >
               <ChevronRight className="w-5 h-5" />
             </button>

@@ -73,6 +73,8 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onClic
   const isExternal = Boolean(project.link && (project.link.startsWith('http://') || project.link.startsWith('https://')));
   const isValidLink = Boolean(project.link && (isExternal || project.link.startsWith('/') || project.link.startsWith('#')));
   const href = isValidLink ? project.link! : `#`;
+  // When the whole card is a link, the title must not be a second (nested) link.
+  const cardIsLink = !onClick && !project.facebookReelUrl;
 
   const handleClick = (e: React.MouseEvent) => {
     if (onClick) {
@@ -138,7 +140,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onClic
           <div className="flex flex-col w-full pr-4">
             <div className="flex items-center justify-between w-full">
               <h3 className="font-sans text-lg font-bold text-white relative z-20">
-                {isValidLink ? (
+                {isValidLink && !cardIsLink ? (
                   <a href={href} target={isExternal ? "_blank" : undefined} rel={isExternal ? "noopener noreferrer" : undefined} onClick={(e) => e.stopPropagation()} className="hover:underline transition-colors">
                     {project.title}
                   </a>
