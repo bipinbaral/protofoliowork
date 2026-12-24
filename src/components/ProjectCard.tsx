@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Project } from "@/data/projects";
 import Image from "next/image";
 import { Reveal } from "./ui/Reveal";
+import { baseLikes } from "@/lib/likes";
 
 interface ProjectCardProps {
   project: Project;
@@ -18,9 +19,11 @@ interface ProjectCardProps {
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onClick, aspectRatio = "aspect-[16/10]", priority = false }) => {
   const [isLiked, setIsLiked] = useState(false);
-  // Deterministic random-looking number based on index to avoid SSR hydration mismatch
-  const initialLikes = 124 + (index * 13) + (project.title.length * 3);
-  const [likeCount, setLikeCount] = useState(initialLikes);
+  // Same starting number on the server and every page this project appears on.
+  const initialLikes = baseLikes(project);
+  // A visitor's own like adds one on top of the baseline.
+  const likeCount = initialLikes + (isLiked ? 1 : 0);
+  const likedKey = `project-liked-${project.id}`;
 
   // Facebook SDK integration
   useEffect(() => {
@@ -45,29 +48,22 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, onClic
   }, [project.facebookReelUrl]);
 
   useEffect(() => {
-    const savedLikes = localStorage.getItem(`project-likes-${project.id}`);
-    if (savedLikes) {
-      const parsed = parseInt(savedLikes, 10);
-      requestAnimationFrame(() => {
-        setLikeCount(parsed);
-      });
+    // Older versions stored a raw count; it would override the baseline.
+    localStorage.removeItem(`project-likes-${project.id}`);
+    if (localStorage.getItem(likedKey) === "1") {
+      requestAnimationFrame(() => setIsLiked(true));
     }
-  }, [project.id]);
+  }, [project.id, likedKey]);
 
   const handleLike = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    if (!isLiked) {
-      setIsLiked(true);
-      const newCount = likeCount + 1;
-      setLikeCount(newCount);
-      localStorage.setItem(`project-likes-${project.id}`, newCount.toString());
-    } else {
-      setIsLiked(false);
-      const newCount = likeCount - 1;
-      setLikeCount(newCount);
-      localStorage.setItem(`project-likes-${project.id}`, newCount.toString());
-    }
+    // Remembering whether this browser liked the project (not a running
+    // count) means a refresh can't add a second like.
+    const next = !isLiked;
+    setIsLiked(next);
+    if (next) localStorage.setItem(likedKey, "1");
+    else localStorage.removeItem(likedKey);
   };
 
   const isExternal = Boolean(project.link && (project.link.startsWith('http://') || project.link.startsWith('https://')));
