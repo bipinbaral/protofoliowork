@@ -68,6 +68,7 @@ export const metadata: Metadata = {
 import CustomCursor from "@/components/CustomCursor";
 import BackToTop from "@/components/BackToTop";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import MotionProvider from "@/components/MotionProvider";
 
 export default function RootLayout({
@@ -119,6 +120,7 @@ export default function RootLayout({
           <BackToTop className="xl:hidden" />
         </MotionProvider>
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
