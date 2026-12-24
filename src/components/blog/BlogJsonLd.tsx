@@ -1,6 +1,7 @@
 import React from "react";
 import { BlogPost } from "@/lib/blog-types";
-import { SITE_URL, SITE_NAME } from "@/lib/constants";
+import { SITE_URL } from "@/lib/constants";
+import { PERSON_ID, WEBSITE_ID } from "@/lib/schema";
 
 interface BlogJsonLdProps {
   post: BlogPost;
@@ -20,16 +21,12 @@ export default function BlogJsonLd({ post, url }: BlogJsonLdProps) {
     dateModified: post.publishedAt,
     author: {
       "@type": "Person",
+      "@id": PERSON_ID,
       name: "Bipin Baral",
-      alternateName: "Bipin Creates",
-      url: SITE_URL,
+      url: `${SITE_URL}/`,
     },
-    publisher: {
-      "@type": "Person",
-      name: "Bipin Creates",
-      alternateName: "Bipin Baral",
-      url: SITE_URL,
-    },
+    publisher: { "@id": PERSON_ID },
+    isPartOf: { "@id": WEBSITE_ID },
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": url,

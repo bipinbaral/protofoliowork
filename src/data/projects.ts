@@ -602,3 +602,7 @@ export const projects: Project[] = [
     }
   },
 ];
+
+// Collections linked from the site's navigation. The others are reachable only
+// by URL and hold sample content, so they are kept out of search results.
+export const LISTED_COLLECTIONS = new Set(projects.map((p) => p.id));

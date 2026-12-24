@@ -56,7 +56,7 @@ export const About: React.FC = () => {
 
             <AnimatedWrapper type="slideUp" delay={0.2}>
               <p className="font-sans text-sm sm:text-base lg:text-lg text-white/70 leading-relaxed font-light mb-6 sm:mb-8">
-                I&apos;m Bipin, a passionate Graphic Designer, UI/UX Expert, and Web Developer based in Nepal. I specialize in crafting bold visual identities and web applications that captivate and inspire, blending creativity with strategy to elevate brands.
+                I&apos;m Bipin Baral, the graphic designer, UI/UX designer and web developer behind Bipin Creates, based in Kathmandu, Nepal. I specialize in crafting bold visual identities and web applications that captivate and inspire, blending creativity with strategy to elevate brands.
               </p>
 
               {/* Skills Tags */}

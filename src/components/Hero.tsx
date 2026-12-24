@@ -40,7 +40,7 @@ export const Hero: React.FC = () => {
         <AnimatedWrapper type="slideUp" delay={0.1} className="flex flex-col items-center w-full">
           {/* Keyword-Rich Primary H1 */}
           <h1 className="text-[10px] sm:text-xs uppercase font-mono tracking-[0.2em] sm:tracking-[0.25em] text-white/70 border border-white/10 px-3 sm:px-4 py-1.5 rounded-full bg-white/5 mb-6 sm:mb-8 select-none font-normal">
-            Graphic Designer, UI/UX &amp; Web Developer in Kathmandu, Nepal
+            Bipin Baral — Graphic Designer, UI/UX &amp; Web Developer in Nepal
           </h1>
 
           {/* Sub-Headline – fluid clamp */}

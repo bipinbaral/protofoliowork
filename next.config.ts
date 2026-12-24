@@ -28,6 +28,28 @@ const nextConfig: NextConfig = {
         destination: "/projects/logo-design/altiscale-lab",
         permanent: true,
       },
+      // The old /portfolio pages linked to routes that no longer exist.
+      // Send visitors and search engines to the matching project collections.
+      {
+        source: "/portfolio",
+        destination: "/#projects",
+        permanent: true,
+      },
+      {
+        source: "/portfolio/brand-identity",
+        destination: "/projects/logo-design",
+        permanent: true,
+      },
+      {
+        source: "/portfolio/uiux-design",
+        destination: "/projects/uiux-design",
+        permanent: true,
+      },
+      {
+        source: "/portfolio/digital-marketing",
+        destination: "/projects/print-media",
+        permanent: true,
+      },
       {
         source: "/projects/example.com",
         destination: "/projects/uiux-design",

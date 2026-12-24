@@ -10,13 +10,13 @@ import { getAllPosts, getAllCategories } from "@/lib/blog";
 import { SITE_URL, SITE_NAME } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: `Blog | ${SITE_NAME}`,
+  title: `Design & Web Development Blog | ${SITE_NAME}`,
   description:
-    "Design insights, branding strategies, and UI/UX best practices from Bipin Creates (Bipin Baral) — graphic designer, UI/UX expert, and web developer in Kathmandu, Nepal.",
+    "Articles on branding, UI/UX and web design by Bipin Baral (Bipin Creates), a graphic designer and web developer in Kathmandu, Nepal.",
   openGraph: {
-    title: `Blog | ${SITE_NAME}`,
+    title: `Design & Web Development Blog | ${SITE_NAME}`,
     description:
-      "Design insights, branding strategies, and UI/UX best practices from Bipin Creates (Bipin Baral).",
+      "Articles on branding, UI/UX and web design by Bipin Baral (Bipin Creates).",
     url: `${SITE_URL}/blog`,
     siteName: SITE_NAME,
     type: "website",
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `Blog | ${SITE_NAME}`,
+    title: `Design & Web Development Blog | ${SITE_NAME}`,
     description:
       "Design insights, branding strategies, and UI/UX best practices.",
   },

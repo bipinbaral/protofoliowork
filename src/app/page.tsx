@@ -14,28 +14,29 @@ const CTA = dynamic(() => import("@/components/CTA"));
 const Footer = dynamic(() => import("@/components/Footer"));
 import RecentWorksSlider from "@/components/RecentWorksSlider";
 import { SITE_URL } from "@/lib/constants";
+import { jsonLd, personRef, WEBSITE_ID } from "@/lib/schema";
 
 export default function Home() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Bipin Baral",
-    alternateName: "Bipin Creates",
-    jobTitle: ["Graphic Designer", "Web Developer", "UI/UX Designer"],
-    url: SITE_URL,
-    nationality: "Nepalese",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Kathmandu",
-      addressCountry: "NP"
-    }
-  };
+  // The home page is the profile page for Bipin Baral; the Person and
+  // WebSite details themselves are in the root layout.
+  const profileJsonLd = jsonLd([
+    {
+      "@type": "ProfilePage",
+      "@id": `${SITE_URL}/#profilepage`,
+      url: `${SITE_URL}/`,
+      name: "Bipin Baral — Graphic Designer, UI/UX & Web Developer in Nepal",
+      isPartOf: { "@id": WEBSITE_ID },
+      about: personRef,
+      mainEntity: personRef,
+      inLanguage: "en",
+    },
+  ]);
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: profileJsonLd }}
       />
       {/* Bottom Dock Navbar */}
       <DockNavbar />

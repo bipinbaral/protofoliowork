@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
 import { servicesData } from "@/data/serviceData";
-import { categoryCollections } from "@/data/projects";
+import { categoryCollections, LISTED_COLLECTIONS } from "@/data/projects";
 import { SITE_URL } from "@/lib/constants";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  const projectCategoryEntries: MetadataRoute.Sitemap = Object.keys(categoryCollections).map((category) => ({
+  const projectCategoryEntries: MetadataRoute.Sitemap = Object.keys(categoryCollections).filter((c) => LISTED_COLLECTIONS.has(c)).map((category) => ({
     url: `${SITE_URL}/projects/${category}`,
     lastModified: new Date(),
     changeFrequency: "weekly",
@@ -31,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Dynamic project detail entries: only include if they have a real case study (not noindexed)
   const projectDetailEntries: MetadataRoute.Sitemap = [];
   Object.entries(categoryCollections).forEach(([categoryKey, items]) => {
+    if (!LISTED_COLLECTIONS.has(categoryKey)) return;
     items.forEach((item) => {
       const hasRealCaseStudy = Boolean(
         item.caseStudy && (

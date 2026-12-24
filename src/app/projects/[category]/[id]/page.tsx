@@ -12,6 +12,7 @@ import AnimatedWrapper from "@/components/ui/AnimatedWrapper";
 
 import { Metadata } from "next";
 import { SITE_URL, SITE_NAME } from "@/lib/constants";
+import { absoluteUrl, breadcrumbSchema, jsonLd, personRef } from "@/lib/schema";
 
 interface ProjectPageProps {
   params: Promise<{
@@ -108,9 +109,31 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   }
 
   const { caseStudy } = project;
+  const projectUrl = `${SITE_URL}/projects/${category}/${id}`;
+  const collectionTitle = projects.find((p) => p.id === category)?.title || category;
+  const projectJsonLd = jsonLd([
+    {
+      "@type": "CreativeWork",
+      "@id": `${projectUrl}#work`,
+      name: project.title,
+      url: projectUrl,
+      image: absoluteUrl(project.image),
+      genre: project.category,
+      ...(project.year ? { dateCreated: project.year } : {}),
+      ...(caseStudy?.companyBackground ? { abstract: caseStudy.companyBackground } : {}),
+      creator: personRef,
+      author: personRef,
+    },
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: collectionTitle, path: `/projects/${category}` },
+      { name: project.title, path: `/projects/${category}/${id}` },
+    ]),
+  ]);
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: projectJsonLd }} />
       {/* Bottom Dock Navbar */}
       <DockNavbar />
 
@@ -132,7 +155,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {/* Hero Banner Section */}
             <div className="flex items-center gap-6 pb-8 border-b border-white/10">
               <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-3xl overflow-hidden border border-white/10 bg-white/5 p-4 flex-shrink-0">
-                <Image src={project.image} alt="Logo" width={128} height={128} sizes="128px" preload className="w-full h-full object-contain" />
+                <Image src={project.image} alt={`${project.title} logo`} width={128} height={128} sizes="128px" preload className="w-full h-full object-contain" />
               </div>
               <div className="flex flex-col">
                 <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-2">

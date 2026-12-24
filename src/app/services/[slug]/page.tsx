@@ -12,6 +12,7 @@ import AnimatedWrapper from "@/components/ui/AnimatedWrapper";
 import { Button } from "@/components/ui/Button";
 import { getServiceBySlug, servicesData } from "@/data/serviceData";
 import { SITE_URL, SITE_NAME } from "@/lib/constants";
+import { breadcrumbSchema, jsonLd, personRef } from "@/lib/schema";
 
 interface ServicePageProps {
   params: Promise<{ slug: string }>;
@@ -69,9 +70,10 @@ export default async function ServicePage({ params }: ServicePageProps) {
     notFound();
   }
 
+  const serviceUrl = `${SITE_URL}/services/${service.slug}`;
   const faqSchema = {
-    "@context": "https://schema.org",
     "@type": "FAQPage",
+    "@id": `${serviceUrl}#faq`,
     mainEntity: service.faqs.map((faq) => ({
       "@type": "Question",
       name: faq.question,
@@ -86,7 +88,29 @@ export default async function ServicePage({ params }: ServicePageProps) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{
+          __html: jsonLd([
+            {
+              "@type": "Service",
+              "@id": `${serviceUrl}#service`,
+              name: service.title,
+              serviceType: service.title,
+              description: service.metaDescription,
+              url: serviceUrl,
+              provider: personRef,
+              areaServed: [
+                { "@type": "City", name: "Kathmandu" },
+                { "@type": "Country", name: "Nepal" },
+              ],
+            },
+            breadcrumbSchema([
+              { name: "Home", path: "/" },
+              { name: "Services", path: "/#services" },
+              { name: service.title, path: `/services/${service.slug}` },
+            ]),
+            faqSchema,
+          ]),
+        }}
       />
       <DockNavbar />
       <PageBackground />
