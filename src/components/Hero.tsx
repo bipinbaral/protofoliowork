@@ -22,6 +22,11 @@ const logos = [
   { src: "/images/scrolling-logos/smart-city-international.png", alt: "Smart City International", href: "https://smartcityinternational.edu.np/" },
   { src: "/images/scrolling-logos/jhapa-supercup.png", alt: "Jhapa Supercup", href: "#" },
   { src: "/images/scrolling-logos/gauko-achar.png", alt: "Gauko Achar", href: "#" },
+  { src: "/images/scrolling-logos/southern-pulse.png", alt: "Southern Pulse", href: "https://southernpulse.com.au/" },
+  { src: "/images/scrolling-logos/gurkha-bazaar.png", alt: "Gurkha Bazaar", href: "#" },
+  // Very wide wordmark: gets a wider slot so its text matches the others in size.
+  { src: "/images/scrolling-logos/moha-ganga-foods.png", alt: "Moha Ganga Foods", href: "#", wide: true },
+  { src: "/images/scrolling-logos/38-factory.png", alt: "38 Factory", href: "#" },
 ];
 
 export const Hero: React.FC = () => {
@@ -77,15 +82,15 @@ export const Hero: React.FC = () => {
 
         {/* Client Marquee */}
         <div className="relative w-full py-2 sm:py-3 bg-white backdrop-blur-md">
-          <Marquee pauseOnHover={true} className="[--duration:40s]" repeat={2}>
+          <Marquee pauseOnHover={true} className="[--duration:55s]" repeat={2}>
             {logos.map((logo, i) => (
-              <a key={`logo-${i}`} href={logo.href} target="_blank" rel="noopener noreferrer" className="relative shrink-0 h-8 sm:h-10 w-24 sm:w-28 mx-4 sm:mx-6 grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-300 block">
+              <a key={`logo-${i}`} href={logo.href} target="_blank" rel="noopener noreferrer" className={`relative shrink-0 h-8 sm:h-10 ${"wide" in logo && logo.wide ? "w-36 sm:w-44" : "w-24 sm:w-28"} mx-4 sm:mx-6 grayscale hover:grayscale-0 opacity-60 hover:opacity-100 transition-all duration-300 block`}>
                 <Image
                   src={logo.src}
                   alt={logo.alt}
                   fill
                   className="object-contain"
-                  sizes="(max-width: 768px) 112px, 128px"
+                  sizes={"wide" in logo && logo.wide ? "(max-width: 768px) 144px, 176px" : "(max-width: 768px) 112px, 128px"}
                 />
               </a>
             ))}
