@@ -14,7 +14,7 @@ const CTA = dynamic(() => import("@/components/CTA"));
 const Footer = dynamic(() => import("@/components/Footer"));
 import RecentWorksSlider from "@/components/RecentWorksSlider";
 import { SITE_URL } from "@/lib/constants";
-import { jsonLd, personRef, WEBSITE_ID } from "@/lib/schema";
+import { brandRef, jsonLd, personRef, WEBSITE_ID } from "@/lib/schema";
 
 export default function Home() {
   // The home page is the profile page for Bipin Baral; the Person and
@@ -24,9 +24,10 @@ export default function Home() {
       "@type": "ProfilePage",
       "@id": `${SITE_URL}/#profilepage`,
       url: `${SITE_URL}/`,
-      name: "Bipin Baral — Graphic Designer, UI/UX & Web Developer in Nepal",
+      name: "Bipin Baral (Bipin Creates) — Graphic Designer & Web Developer in Nepal",
       isPartOf: { "@id": WEBSITE_ID },
       about: personRef,
+      mentions: brandRef,
       mainEntity: personRef,
       inLanguage: "en",
     },

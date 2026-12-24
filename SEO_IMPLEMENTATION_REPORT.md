@@ -75,3 +75,36 @@ The design, colours, layout, animations and functionality are unchanged. Nothing
 ## 5. To deploy
 
 When you approve, merge `seo/foundation` into `master` and push; Vercel deploys automatically. Then follow GOOGLE_SEARCH_CONSOLE_GUIDE.md Steps 0–3.
+
+---
+
+## 6. Update: connecting "Bipin Baral" and "Bipin Creates" (branch `seo/brand-identity`)
+
+**Goal:** Bipin Baral stays the primary identity; Bipin Creates is his professional brand, and both lead to this site.
+
+**Already in place:**
+- The footer reads "Bipin Creates, by Bipin Baral".
+- The copyright line says "© Bipin Baral".
+- The About intro says "…the developer behind Bipin Creates".
+- Every title ends with "| Bipin Baral".
+
+**Changes:**
+
+| Area | Change |
+|---|---|
+| Structured data | New `Organization` "Bipin Creates" (`/#bipincreates`) with logo, `founder` and `member` set to Bipin Baral, and the same social profiles. The Person now has `brand` and `worksFor` set to Bipin Creates, plus `givenName`/`familyName`, "Frontend Developer" in `jobTitle`, and Frontend development and React in `knowsAbout`. The WebSite has `author` and `copyrightHolder` set to Bipin Baral, `publisher` set to Bipin Creates, and alternate names "Bipin Creates" and "Bipin Baral \| Bipin Creates". The ProfilePage `mentions` Bipin Creates. |
+| Home title and OG | "Bipin Baral (Bipin Creates) — Graphic Designer & Web Developer in Nepal". The name stays first. |
+| Home description | "Bipin Baral is a graphic designer, UI/UX designer and web developer in Kathmandu, Nepal. Bipin Creates is his design and web development brand." |
+| Hero text | Fixed the missing full stop: "Hi, I'm Bipin Baral. I craft…" |
+| Web development service | The description now says "web and frontend developer". |
+
+**Unchanged on purpose:**
+- `og:site_name` and the title suffix stay "Bipin Baral", and the H1 still leads with your name.
+- No `LocalBusiness`, because there's no public address.
+- No second website or duplicate pages.
+
+**Verified on a local production build:** WebSite, Person, Organization and ProfilePage are present, and every reference resolves.
+
+**Keep the profiles consistent (you):**
+- Use "Bipin Baral" as the person's name and "Bipin Creates" as the brand everywhere: LinkedIn headline, Behance, Facebook page "Bipin Creates", Instagram bio "Bipin Baral · Bipin Creates".
+- Each profile should link to https://www.baralbipin.com.np/.

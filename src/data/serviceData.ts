@@ -85,7 +85,7 @@ export const servicesData: ServiceDetail[] = [
     slug: "web-development",
     title: "Web Development",
     metaTitle: "Web Developer in Kathmandu, Nepal | Bipin Baral",
-    metaDescription: "Freelance web developer in Kathmandu, Nepal. Bipin Baral (Bipin Creates) designs and builds fast, mobile-friendly websites with Next.js, React and WordPress.",
+    metaDescription: "Freelance web and frontend developer in Kathmandu, Nepal. Bipin Baral (Bipin Creates) builds fast, mobile-friendly websites with Next.js, React and WordPress.",
     h1Title: "High-Performance Web Development Services in Nepal",
     shortDesc: "Building lightning-fast, mobile-friendly websites with Next.js, React, and modern web tools engineered for high search rankings.",
     intro: "Your website is your primary digital storefront. Bipin Creates (Bipin Baral) builds modern, high-speed, SEO-optimized web applications and marketing sites for businesses in Nepal and worldwide. Using modern technologies like Next.js, React, Tailwind CSS, and headless CMS solutions, I ensure your site loads instantly and converts visitors into clients.",
