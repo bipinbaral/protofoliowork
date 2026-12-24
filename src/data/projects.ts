@@ -405,6 +405,19 @@ export const categoryCollections: Record<string, DetailedProject[]> = {
 
 export const recentWorks: Project[] = [
   {
+    id: "recent-southern-pulse",
+    title: "Southern Pulse - Restaurant Website",
+    category: "Web Development",
+    image: "/images/webdevelopment/southern-pulse-cover.webp",
+    link: "https://southernpulse.com.au/",
+    year: "2026",
+    tags: ["Web", "Restaurant", "Website Design"],
+    details: {
+      description: "Website for Southern Pulse, a burger restaurant in Australia.",
+      services: ["Web Design", "Web Development"],
+    }
+  },
+  {
     id: "recent-splito",
     title: "Splito - Expense Management App",
     category: "UI/UX Design",
