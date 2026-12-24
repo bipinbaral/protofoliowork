@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { SITE_URL, SITE_NAME } from "@/lib/constants";
-import { jsonLd, personSchema, websiteSchema } from "@/lib/schema";
+import { brandSchema, jsonLd, personSchema, websiteSchema } from "@/lib/schema";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -16,9 +16,9 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const HOME_TITLE = "Bipin Baral — Graphic Designer, UI/UX & Web Developer in Nepal";
+const HOME_TITLE = "Bipin Baral (Bipin Creates) — Graphic Designer & Web Developer in Nepal";
 const HOME_DESCRIPTION =
-  "Bipin Baral (Bipin Creates) is a graphic designer, UI/UX designer and web developer in Kathmandu, Nepal, designing brand identities, websites and digital products.";
+  "Bipin Baral is a graphic designer, UI/UX designer and web developer in Kathmandu, Nepal. Bipin Creates is his design and web development brand.";
 
 export const metadata: Metadata = {
   title: HOME_TITLE,
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
         url: "/images/work-with-bipin.png",
         width: 1200,
         height: 630,
-        alt: "Work with Bipin Baral (Bipin Creates), graphic designer and web developer in Nepal",
+        alt: "Bipin Baral, founder of Bipin Creates: graphic designer and web developer in Nepal",
       },
     ],
   },
@@ -104,7 +104,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://framerusercontent.com" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: jsonLd([websiteSchema(), personSchema()]) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd([websiteSchema(), personSchema(), brandSchema()]) }}
         />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground scroll-smooth">

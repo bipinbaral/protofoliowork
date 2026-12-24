@@ -54,7 +54,7 @@ export const Hero: React.FC = () => {
 
           {/* Subheading */}
           <p className="mt-5 sm:mt-8 text-sm sm:text-lg md:text-xl text-white/60 leading-relaxed max-w-3xl font-sans font-light px-2 sm:px-0">
-            Hi, I&apos;m Bipin Baral I craft high-impact brand identities, intuitive digital products, and high-performance websites for clients across Nepal and globally.
+            Hi, I&apos;m Bipin Baral. I craft high-impact brand identities, intuitive digital products, and high-performance websites for clients across Nepal and globally.
           </p>
 
           {/* Actions */}
